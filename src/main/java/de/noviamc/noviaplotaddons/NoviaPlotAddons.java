@@ -8,6 +8,7 @@ import de.noviamc.noviaplotaddons.commands.BorderCommand;
 import de.noviamc.noviaplotaddons.commands.PlotAddonsCommand;
 import de.noviamc.noviaplotaddons.commands.WallCommand;
 import de.noviamc.noviaplotaddons.listeners.PlayerCommandPreprocessListener;
+import de.noviamc.noviaplotaddons.listeners.PlayerJoinListener;
 import de.noviamc.noviaplotaddons.listeners.PostPlotChangeOwnerListener;
 import de.noviamc.noviaplotaddons.listeners.PlotDeleteListener;
 import de.noviamc.noviaplotaddons.services.PlotComponentService;
@@ -47,9 +48,9 @@ public final class NoviaPlotAddons extends JavaPlugin {
         this.getCommand("wall").setExecutor(new WallCommand(this));
 
         this.getServer().getPluginManager().registerEvents(new PlayerCommandPreprocessListener(this), this);
-
-        PlotSquared.get().getEventDispatcher().registerListener(new PostPlotChangeOwnerListener(this));
+        this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(this), this);
         PlotSquared.get().getEventDispatcher().registerListener(new PlotDeleteListener(this));
+        PlotSquared.get().getEventDispatcher().registerListener(new PostPlotChangeOwnerListener(this));
     }
 
     @Override
