@@ -1,0 +1,21 @@
+name: NoviaPlotAddons
+version: '${project.version}'
+main: de.noviamc.noviaplotaddons.NoviaPlotAddons
+api-version: '1.20'
+
+softdepend:
+  - NoviaDeveloperAPI
+
+commands:
+  plotaddons:
+    usage: ''
+  border:
+    usage: ''
+    aliases:
+      - rand
+      - plotrand
+  wall:
+    usage: ''
+    aliases:
+      - wand
+      - plotwand
