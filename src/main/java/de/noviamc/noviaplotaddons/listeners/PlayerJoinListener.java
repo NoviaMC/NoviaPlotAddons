@@ -27,11 +27,13 @@ public class PlayerJoinListener implements Listener {
                 for(PlotComponentType componentType : this.plugin.getPlotComponentService().getComponentTypes().get(category)) {
                     if(luckPermsUser.getCachedData().getPermissionData().checkPermission("noviamc.command.plotcustomizer.border." + componentType.getMaterial().name().toLowerCase()).asBoolean()) {
                         this.plugin.getDeveloperAPI().getLuckPerms().getUserManager().modifyUser(player.getUniqueId(), user -> {
+                            user.data().remove(PermissionNode.builder("noviamc.command.plotcustomizer.border." + componentType.getMaterial().name().toLowerCase()).build());
                             user.data().add(PermissionNode.builder("noviamc.command.plotaddons.border." + componentType.getMaterial().name().toLowerCase()).value(true).build());
                         });
                     }
                     if(luckPermsUser.getCachedData().getPermissionData().checkPermission("noviamc.command.plotcustomizer.wall." + componentType.getMaterial().name().toLowerCase()).asBoolean()) {
                         this.plugin.getDeveloperAPI().getLuckPerms().getUserManager().modifyUser(player.getUniqueId(), user -> {
+                            user.data().remove(PermissionNode.builder("noviamc.command.plotcustomizer.wall." + componentType.getMaterial().name().toLowerCase()).build());
                             user.data().add(PermissionNode.builder("noviamc.command.plotaddons.wall." + componentType.getMaterial().name().toLowerCase()).value(true).build()) ;
                         });
                     }
